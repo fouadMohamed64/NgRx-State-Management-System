@@ -1,0 +1,19 @@
+.course-img {
+  max-height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  transition: transform 0.3s ease;
+}
+
+.course-img:hover {
+  transform: scale(1.03);
+}
+
+.card {
+  transition: all 0.3s ease-in-out;
+  border-radius: 16px;
+}
+
+.card:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}

@@ -1,0 +1,10 @@
+<div class="container my-4">
+    <button class="btn btn-sucess" (click)="onToggle()">
+        {{(showButton$ | async) ? '-' : '+'}}</button>
+    <div class="input-group w-50 mx-auto" *ngIf="(showButton$ | async)">
+        <input type="text" class="form-control" [(ngModel)]="customValue">
+        <button class="btn btn-primary" type="button" (click)="onCustomValueBtnClicked()">
+            Increment By
+        </button>
+    </div>
+</div>
