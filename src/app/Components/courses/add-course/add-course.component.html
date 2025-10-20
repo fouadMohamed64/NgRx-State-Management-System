@@ -4,7 +4,7 @@
 
         <h4 class="text-center text-primary mb-4 fw-bold">{{ !editMode ? 'Create New Course': 'Update The Course' }}</h4>
 
-        <form [formGroup]="courseForm" (ngSubmit)="onCreateCourse()">
+        <form [formGroup]="courseForm" (ngSubmit)="onCreateOrUpdateCourse()">
             <div class="mb-3">
                 <label class="form-label fw-semibold">Title</label>
                 <input type="text" class="form-control" formControlName="title" placeholder="Enter course title" />

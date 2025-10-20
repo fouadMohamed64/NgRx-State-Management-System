@@ -1,0 +1,33 @@
+import { CommonModule } from "@angular/common";
+import { NgModule } from "@angular/core";
+import { RouterModule, Routes } from "@angular/router";
+import { CounterComponent } from "./counter.component";
+import { CustomInputComponent } from "./custom-input/custom-input.component";
+import { CounterButtonComponent } from "./counter-button/counter-button.component";
+import { CounterValueComponent } from "./counter-value/counter-value.component";
+import { FormsModule } from "@angular/forms";
+import { StoreModule } from "@ngrx/store";
+import { counterReducer } from "./State/counter.reducer";
+import { COUNTER_STATE } from "src/app/constants";
+
+
+const routes: Routes = [
+    { path: '', component: CounterComponent, title: 'counter' },
+]
+
+@NgModule({
+    declarations: [
+        CounterComponent,
+        CounterValueComponent,
+        CounterButtonComponent,
+        CustomInputComponent,
+    ],
+    imports: [
+        CommonModule,
+        FormsModule,
+        RouterModule.forChild(routes),
+        StoreModule.forFeature(COUNTER_STATE, counterReducer)
+    ],
+    exports: []
+})
+export class CounterModule { }

@@ -1,11 +1,14 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { CounterComponent } from './Components/counter/counter.component';
 import { CoursesComponent } from './Components/courses/courses.component';
+import { HomeComponent } from './Components/home/home.component';
 
 const routes: Routes = [
-  {path: 'counter', component: CounterComponent, title: 'counter'},
-  {path: 'courses', component: CoursesComponent, title: 'courses'},
+
+  { path: '', component: HomeComponent, title: 'Home' },
+  { path: 'counter', loadChildren: () => import('./Components/counter/counter.module').then(mod => mod.CounterModule) },
+  { path: 'courses', loadChildren: () => import('./Components/courses/courses.module').then(mod => mod.CoursesModule) },
+  { path: 'auth', loadChildren: () => import('./Auth/auth.module').then((mod) => mod.AuthModule) }
 ];
 
 @NgModule({
